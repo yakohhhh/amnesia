@@ -80,7 +80,7 @@ all = []
 [dependency-groups]
 # versions exactes ; uv.lock fige aussi les dependances transitives et leurs empreintes
 dev = [
-    "hypothesis==6.170.15",
+    "hypothesis==6.170.17",
     # validation du rapport contre son JSON Schema (#22) : tests seulement, le
     # paquet installe n'en depend pas
     "jsonschema==4.26.0",
@@ -95,13 +95,13 @@ dev = [
     "pytest==9.2.0",
     "pytest-cov==7.1.0",
     "pytest-socket==0.8.1",
-    "pyyaml==6.0.3",
-    "ruff==0.17.4",
+    "pyyaml==6.0.4",
+    "ruff==0.17.6",
     # backend de build, meme version que build-constraint-dependencies : les
     # tests construisent le wheel hors ligne (tests/test_paquet.py)
     "setuptools==84.2.1",
     "types-jsonschema==4.26.0.20261006",
-    "types-pyyaml==6.0.12.20261111",
+    "types-pyyaml==6.0.12.20261122",
 ]
 # outils d'audit de la CI, hors groupe dev (installes a la demande)
 ci = [
@@ -110,7 +110,7 @@ ci = [
     # conformite REUSE (job CI reuse) ; charset-normalizer : detection d'encodage
     # en pur Python, sans la libmagic du systeme (absente de macOS et Windows)
     "reuse[charset-normalizer]==6.3.0",
-    "zizmor==1.32.0",
+    "zizmor==1.33.1",
 ]
 # audit des vulnerabilites connues de uv.lock (job CI pip-audit) : groupe a part,
 # ses dependances (requests, cyclonedx...) n'entrent ni dans dev ni dans ci
