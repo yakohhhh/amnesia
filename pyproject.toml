@@ -80,13 +80,13 @@ all = []
 [dependency-groups]
 # versions exactes ; uv.lock fige aussi les dependances transitives et leurs empreintes
 dev = [
-    "hypothesis==6.170.15",
+    "hypothesis==6.173.3",
     # validation du rapport contre son JSON Schema (#22) : tests seulement, le
     # paquet installe n'en depend pas
     "jsonschema==4.26.0",
     # parseurs CommonMark et GFM (autoliens linkify) : les tests verifient que le
     # rendu Markdown ne forme ni lien ni HTML avec des valeurs hostiles (#45)
-    "linkify-it-py==2.2.0",
+    "linkify-it-py==2.2.1",
     "markdown-it-py==4.3.0",
     "mypy==2.4.1",
     "nox==2026.10.20",
@@ -95,22 +95,22 @@ dev = [
     "pytest==9.2.0",
     "pytest-cov==7.1.0",
     "pytest-socket==0.8.1",
-    "pyyaml==6.0.3",
-    "ruff==0.17.4",
+    "pyyaml==6.0.4",
+    "ruff==0.17.7",
     # backend de build, meme version que build-constraint-dependencies : les
     # tests construisent le wheel hors ligne (tests/test_paquet.py)
     "setuptools==84.2.1",
     "types-jsonschema==4.26.0.20261006",
-    "types-pyyaml==6.0.12.20261111",
+    "types-pyyaml==6.0.12.20261206",
 ]
 # outils d'audit de la CI, hors groupe dev (installes a la demande)
 ci = [
     # schemas embarques (--builtin-schema) : .github/dependabot.yml valide hors ligne
-    "check-jsonschema==0.39.0",
+    "check-jsonschema==0.40.0",
     # conformite REUSE (job CI reuse) ; charset-normalizer : detection d'encodage
     # en pur Python, sans la libmagic du systeme (absente de macOS et Windows)
     "reuse[charset-normalizer]==6.3.0",
-    "zizmor==1.32.0",
+    "zizmor==1.33.1",
 ]
 # audit des vulnerabilites connues de uv.lock (job CI pip-audit) : groupe a part,
 # ses dependances (requests, cyclonedx...) n'entrent ni dans dev ni dans ci
